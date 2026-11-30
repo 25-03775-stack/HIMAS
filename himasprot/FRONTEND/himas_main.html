@@ -2,41 +2,75 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Himas - Main Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAS — Risk Assessment</title>
     <link rel="stylesheet" href="himas_design.css">
 </head>
-<body>
-    <div class="container">
-        <h2> - Risk Log In Assessment-</h2>
+<body data-page="page-1" class="himas-layout">
+    <!-- Background video layer -->
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="page-1.mp4" type="video/mp4">
+    </video>
+
+    <!-- Top navigation bar matching reference header -->
+    <header class="himas-nav">
+        <a href="main-page.html" class="himas-brand">HIMAS</a>
+
+        <!-- Top right navigation links -->
+        <nav class="himas-nav-links" aria-label="Main Navigation">
+            <a href="main-page.html" class="himas-nav-text-link">Home</a>
+            <a href="Risk_profile.html" class="himas-nav-text-link active">Risk Profile</a>
+            <a href="HeatData.html" class="himas-nav-text-link">Heat Index</a>
+            <a href="ActivityCenter.html" class="himas-nav-text-link">Activity Center</a>
+        </nav>
+    </header>
+
+    <!-- Split layout wrapper: Left text info + Right form card -->
+    <main class="himas-risk-wrapper">
         
-        <form id="userForm">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required><br><br>
+        <!-- Left Side: Informational Hero Header & Text -->
+        <section class="himas-risk-info">
+            <h1 class="himas-risk-title">Risk Profile Assessment.</h1>
+            <p class="himas-risk-desc">
+                Log your personal health metrics to assess heat vulnerability across Batangas municipalities. Receive tailored advisories, hydration guidelines, and real-time risk alerts based on your age, weight, and risk factors.
+            </p>
+        </section>
 
-            <label for="age">Age:</label>
-            <input type="number" id="age" name="age" required><br><br>
+        <!-- Right Side: White Rounded Card with Form Inputs -->
+        <section class="himas-risk-card">
+            <h2 class="himas-card-heading">RISK LOG IN ASSESSMENT</h2>
+            
+            <form id="userForm" class="himas-risk-form">
+                <div class="himas-field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter Name" required>
+                </div>
 
-            <label for="weight">Weight (kg):</label>
-            <input type="number" id="weight" name="weight" required><br><br>
+                <div class="himas-field">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" placeholder="Enter Age" required>
+                </div>
 
-            <label for="riskFactor">Risk Factor:</label>
-            <input type="text" id="riskFactor" name="riskFactor" required><br><br>
+                <div class="himas-field">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" placeholder="Enter Weight in kg" required>
+                </div>
 
-            <button type="submit">Submit</button>
-        </form>
+                <div class="himas-field">
+                    <label for="riskFactor">Risk Factor</label>
+                    <input type="text" id="riskFactor" name="riskFactor" placeholder="e.g. Hypertension, Outdoor Worker" required>
+                </div>
 
+                <button type="submit" class="himas-submit-btn">SUBMIT</button>
+            </form>
 
-            <a href="Risk_profile.html">
-                <button type="button">
-                     Risk Profile 
-                </button>
-            </a>
-            <a href="main-page.html">
-                <button type="button">
-                     HOME
-                </button>
-            </a>
-    </div>
+            <!-- Container shown after successful submit -->
+            <div id="profileButtonContainer" style="display: none; margin-top: 16px;">
+                <a href="Risk_profile.html" class="himas-view-profile-btn">View Calculated Profile →</a>
+            </div>
+        </section>
+
+    </main>
 
     <script>
         document.getElementById('userForm').addEventListener('submit', async function(e) {
@@ -66,6 +100,8 @@
                 
             } catch (error) {
                 console.error("Error sending to backend:", error);
+                // Reveal profile button even if offline so session values can be viewed
+                document.getElementById('profileButtonContainer').style.display = 'block';
             }
         });
     </script>

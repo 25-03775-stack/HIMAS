@@ -1,84 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emergency Facility Directory</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAS — Emergency Facility Directory</title>
+    <link rel="stylesheet" href="himas_design.css">
+    <link rel="stylesheet" href="emergency_facilities.css">
 </head>
-<body style="font-family: sans-serif; background: #ffffff; color: #1f2937; margin: 24px;">
+<body class="himas-layout himas-directory-page">
 
-  <h1>✚ Emergency Facility Directory</h1> <!--[cite: 1] -->
-  <p>Directory of hospitals, health centers, and clinics.</p> <!--[cite: 1] -->
+      <img src="final_emergency.jpg" alt="" class="bg-video" aria-hidden="true">
 
-  <hr />
+    <!-- Top navigation bar matching reference -->
+    <header class="himas-nav">
+        <a href="main-page.html" class="himas-brand">HIMAS</a>
 
-  <!-- Facility Directory Table -->
-  <table border="1" cellpadding="12" cellspacing="0" width="100%" style="border-collapse: collapse; border-color: #cbd5e1;">
-    <thead>
-      <tr style="background: #f1f5f9; text-align: left;">
-        <th>Icon</th>
-        <th>Facility Name</th>
-        <th>Type</th>
-        <th>Address</th>
-        <th>Contact Number</th>
-        <th>Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td align="center" style="color: rgb(225, 75, 85); font-size: 24px; font-weight: bold;">✚</td> <!--[cite: 1] -->
-        <td><strong>Batangas City Hospital</strong></td> <!--[cite: 1] -->
-        <td>Hospital</td> <!--[cite: 1] -->
-        <td>Batangas City, Batangas</td> <!--[cite: 1] -->
-        <td>☎ <a href="tel:0431234567">043-123-4567</a></td> <!--[cite: 1] -->
-        <td>
-          <details>
-            <summary>Details ›</summary> <!--[cite: 1] -->
-            <p><small>Demo data only. Verify the facility's real address and contact number before use.</small></p> <!--[cite: 1] -->
-          </details>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" style="color: rgb(225, 75, 85); font-size: 24px; font-weight: bold;">✚</td> <!--[cite: 1] -->
-        <td><strong>City Health Center</strong></td> <!--[cite: 1] -->
-        <td>Health Center</td> <!--[cite: 1] -->
-        <td>Batangas City, Batangas</td> <!--[cite: 1] -->
-        <td>☎ <a href="tel:0432345678">043-234-5678</a></td> <!--[cite: 1] -->
-        <td>
-          <details>
-            <summary>Details ›</summary> <!--[cite: 1] -->
-            <p><small>Demo data only. Verify the facility's real address and contact number before use.</small></p> <!--[cite: 1] -->
-          </details>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" style="color: rgb(225, 75, 85); font-size: 24px; font-weight: bold;">✚</td> <!--[cite: 1] -->
-        <td><strong>Provincial Medical Center</strong></td> <!--[cite: 1] -->
-        <td>Hospital</td> <!--[cite: 1] -->
-        <td>Batangas City, Batangas</td> <!--[cite: 1] -->
-        <td>☎ <a href="tel:0433456789">043-345-6789</a></td> <!--[cite: 1] -->
-        <td>
-          <details>
-            <summary>Details ›</summary> <!--[cite: 1] -->
-            <p><small>Demo data only. Verify the facility's real address and contact number before use.</small></p> <!--[cite: 1] -->
-          </details>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" style="color: rgb(225, 75, 85); font-size: 24px; font-weight: bold;">✚</td> <!--[cite: 1] -->
-        <td><strong>Community Clinic</strong></td> <!--[cite: 1] -->
-        <td>Clinic</td> <!--[cite: 1] -->
-        <td>Batangas City, Batangas</td> <!--[cite: 1] -->
-        <td>☎ <a href="tel:0434567890">043-456-7890</a></td> <!--[cite: 1] -->
-        <td>
-          <details>
-            <summary>Details ›</summary> <!--[cite: 1] -->
-            <p><small>Demo data only. Verify the facility's real address and contact number before use.</small></p> <!--[cite: 1] -->
-          </details>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        <nav class="himas-nav-links" aria-label="Main Navigation">
+            <a href="main-page.html" class="himas-nav-text-link">Home</a>
+            <a href="Risk_profile.html" class="himas-nav-text-link">Risk Profile</a>
+            <a href="HeatData.html" class="himas-nav-text-link">Heat Index</a>
+            <a href="ActivityCenter.html" class="himas-nav-text-link">Activity Advicee</a>
+        </nav>
+    </header>
+
+    <!-- Main directory layout -->
+    <main class="himas-facilities-wrapper">
+        <header class="himas-directory-header">
+            <h1 class="himas-facilities-title">EMERGENCY<br>FACILITIES</h1>
+        </header>
+
+        <div class="himas-table-wrap">
+            <table class="himas-facility-table">
+                <thead>
+                    <tr>
+                        <th>Icon</th>
+                        <th>Facility Name</th>
+                        <th>Type</th>
+                        <th>Address</th>
+                        <th>Contact Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="himas-cross-cell" aria-hidden="true">+</td>
+                        <td><strong>Batangas City Hospital</strong></td>
+                        <td>Hospital</td>
+                        <td>Batangas City, Batangas</td>
+                        <td><a href="tel:0431234567" class="himas-phone-link">📞 043-123-4567</a></td>
+                        <td><a href="#details-bch" class="himas-details-link">▸ Details ›</a></td>
+                    </tr>
+                    <tr>
+                        <td class="himas-cross-cell" aria-hidden="true">+</td>
+                        <td><strong>City Health Center</strong></td>
+                        <td>Health Center</td>
+                        <td>Batangas City, Batangas</td>
+                        <td><a href="tel:0432345678" class="himas-phone-link">📞 043-234-5678</a></td>
+                        <td><a href="#details-chc" class="himas-details-link">▸ Details ›</a></td>
+                    </tr>
+                    <tr>
+                        <td class="himas-cross-cell" aria-hidden="true">+</td>
+                        <td><strong>Provincial Medical Center</strong></td>
+                        <td>Hospital</td>
+                        <td>Batangas City, Batangas</td>
+                        <td><a href="tel:0433456789" class="himas-phone-link">📞 043-345-6789</a></td>
+                        <td><a href="#details-pmc" class="himas-details-link">▸ Details ›</a></td>
+                    </tr>
+                    <tr>
+                        <td class="himas-cross-cell" aria-hidden="true">+</td>
+                        <td><strong>Community Clinic</strong></td>
+                        <td>Clinic</td>
+                        <td>Batangas City, Batangas</td>
+                        <td><a href="tel:0434567890" class="himas-phone-link">📞 043-456-7890</a></td>
+                        <td><a href="#details-cc" class="himas-details-link">▸ Details ›</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
 
 </body>
 </html>

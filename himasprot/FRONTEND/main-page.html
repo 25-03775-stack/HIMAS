@@ -1,46 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Himas - Main Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAS — Main Page</title>
     <link rel="stylesheet" href="himas_design.css">
 </head>
+<body data-page="page-1" class="himas-layout">
+    <!-- Background video layer -->
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="mainvid.mp4" type="video/mp4">
+    </video>
 
-<body>
+    <!-- Transparent top navigation header -->
+    <header class="himas-nav">
+        <a href="main-page.html" class="himas-brand">HIMAS</a>
 
-    <div class="container">
+        <!-- Upper-right emergency icon buttons -->
+        <nav class="himas-nav-links" aria-label="Emergency Quick Links">
+            <a href="TrustedContacts.html" class="himas-icon-btn" aria-label="Trusted Emergency Contacts" title="Trusted Emergency Contacts">
+                <span class="himas-emoji-blue">📞</span>
+            </a>
+            <a href="Emergency_Faci.html" class="himas-icon-btn" aria-label="Emergency Facilities" title="Emergency Facilities">
+                <span class="himas-emoji-blue">🚑</span>
+            </a>
+        </nav>
+    </header>
 
-        <h2>WELCOME TO HIMAS</h2>
+    <!-- Centered hero layout matching image -->
+    <main class="himas-hero">
+        <h1 class="himas-title">WELCOME TO HIMAS</h1>
 
-        <a href="Risk_profile.html">
-            <button type="button">
-                Risk Profile
-            </button>
-        </a>
+        <!-- Single horizontal row of 4 center module buttons -->
+        <div class="himas-action-row">
+            <a href="Risk_profile.html" class="himas-action-btn">Risk Profile</a>
+            <a href="HeatData.html" class="himas-action-btn">Heat Index</a>
+            <a href="ActivityAdvice.html" class="himas-action-btn">Suggest Activity</a>
+        </div>
 
-        <a href="himas_main.html">
-            <button type="button">
-                Submit Profile
-            </button>
-        </a>
-
-        <a href="HeatData.html">
-            <button type="button">
-                HEAT INDEX MONITORING
-            </button>
-        </a>
-
-        <!-- NEW: Trusted Emergency Contacts -->
-
-        <a href="TrustedContacts.html">
-            <button type="button">
-                TRUSTED EMERGENCY CONTACTS
-            </button>
-        </a>
-
-    </div>
-
+        <!-- System description placed directly below the buttons -->
+        <p class="himas-hero-description">
+            Heat Impact Management and Assistance System for Batangas municipalities. Check real-time heat conditions, review your personal risk profile, and find safer activity recommendations and emergency support.
+        </p>
+    </main>
 </body>
 </html>

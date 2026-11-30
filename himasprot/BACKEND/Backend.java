@@ -3,56 +3,108 @@ import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpExchange;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Backend {
+    private static volatile boolean hasProfile = false;
+    private static volatile String latestName = "";
+    private static volatile String latestAge = "";
+    private static volatile String latestWeight = "";
+    private static volatile String latestRiskFactor = "";
+
     public static void main(String[] args) throws IOException {
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
-        
+
         server.createContext("/api/process-name", new HttpHandler() {
             @Override
             public void handle(HttpExchange exchange) throws IOException {
                 exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+                exchange.getResponseHeaders().add("Content-Type", "text/plain; charset=UTF-8");
 
-                // Parse query parameters manually
-                String query = exchange.getRequestURI().getQuery();
-                String name = "Guest";
-                String age = "N/A";
-                String weight = "N/A";
-                String riskFactor = "N/A";
+                Map<String, String> params = parseQuery(exchange.getRequestURI().getRawQuery());
 
-                if (query != null) {
-                    for (String param : query.split("&")) {
-                        String[] pair = param.split("=");
-                        if (pair.length > 1) {
-                            String value = URLDecoder.decode(pair[1], StandardCharsets.UTF_8.name());
-                            if (pair[0].equals("name")) name = value;
-                            else if (pair[0].equals("age")) age = value;
-                            else if (pair[0].equals("weight")) weight = value;
-                            else if (pair[0].equals("riskFactor")) riskFactor = value;
-                        }
-                    }
+                String name = params.getOrDefault("name", "").trim();
+                String age = params.getOrDefault("age", "").trim();
+                String weight = params.getOrDefault("weight", "").trim();
+                String riskFactor = params.getOrDefault("riskFactor", "").trim();
+
+                if (!name.isEmpty() && !age.isEmpty() && !weight.isEmpty() && !riskFactor.isEmpty()) {
+                    latestName = name;
+                    latestAge = age;
+                    latestWeight = weight;
+                    latestRiskFactor = riskFactor;
+                    hasProfile = true;
                 }
 
-                // Print all collected information to the VS Code terminal
                 System.out.println("--- New Assessment Received ---");
-                System.out.println("Name: " + name);
-                System.out.println("Age: " + age);
-                System.out.println("Weight: " + weight);
-                System.out.println("Risk Factor: " + riskFactor);
+                System.out.println("Name: " + latestName);
+                System.out.println("Age: " + latestAge);
+                System.out.println("Weight: " + latestWeight);
+                System.out.println("Risk Factor: " + latestRiskFactor);
 
-                // Send success response back (staying on page)
-                String response = "Success";
-                exchange.sendResponseHeaders(200, response.getBytes().length);
-                exchange.getResponseBody().write(response.getBytes());
-                exchange.getResponseBody().close();
+                byte[] responseBytes = "Success".getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, responseBytes.length);
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(responseBytes);
+                }
+            }
+        });
+
+        server.createContext("/api/profile", new HttpHandler() {
+            @Override
+            public void handle(HttpExchange exchange) throws IOException {
+                exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+                exchange.getResponseHeaders().add("Content-Type", "application/json; charset=UTF-8");
+
+                String json;
+                if (!hasProfile) {
+                    json = "{\"active\":false}";
+                } else {
+                    json = String.format(
+                        "{\"active\":true,\"name\":\"%s\",\"age\":\"%s\",\"weight\":\"%s\",\"riskFactor\":\"%s\"}",
+                        escapeJson(latestName),
+                        escapeJson(latestAge),
+                        escapeJson(latestWeight),
+                        escapeJson(latestRiskFactor)
+                    );
+                }
+
+                byte[] responseBytes = json.getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, responseBytes.length);
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(responseBytes);
+                }
             }
         });
 
         server.setExecutor(null);
         server.start();
         System.out.println("Java Backend Server is running on http://localhost:8080");
+    }
+
+    private static Map<String, String> parseQuery(String rawQuery) {
+        Map<String, String> map = new HashMap<>();
+        if (rawQuery == null || rawQuery.isEmpty()) {
+            return map;
+        }
+        for (String pair : rawQuery.split("&")) {
+            int eqIndex = pair.indexOf('=');
+            if (eqIndex > 0) {
+                String key = URLDecoder.decode(pair.substring(0, eqIndex), StandardCharsets.UTF_8);
+                String val = URLDecoder.decode(pair.substring(eqIndex + 1), StandardCharsets.UTF_8);
+                map.put(key, val);
+            }
+        }
+        return map;
+    }
+
+    private static String escapeJson(String s) {
+        if (s == null) return "";
+        return s.replace("\\", "\\\\").replace("\"", "\\\"");
     }
 }

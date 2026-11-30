@@ -1,294 +1,164 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>HIMAS - Activity Advice</title>
-
-<style>
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f2f6fc;
-    margin: 0;
-    padding: 30px;
-}
-
-.container {
-    max-width: 650px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
-
-h1 {
-    color: #1976d2;
-}
-
-.profile, .advice, .warning {
-    padding: 15px;
-    margin-top: 15px;
-    border-radius: 8px;
-}
-
-.profile {
-    background: #e8f1ff;
-}
-
-.advice {
-    background: #e8f7ed;
-}
-
-.warning {
-    background: #fff2d9;
-}
-
-button {
-    padding: 10px 20px;
-    background: #1976d2;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 20px;
-    margin-right: 8px;
-}
-
-button:hover {
-    background: #125ca1;
-}
-
-.risk-label {
-    font-weight: bold;
-    color: #1976d2;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="himas_design.css">
+    <title>HIMAS - Activity Advice</title>
 </head>
 
-<body>
+<body data-page="page-5" class="himas-layout">
+   
+    <img src="activity background.jpg" alt="" class="bg-video" aria-hidden="true">
 
-<div class="container">
+   
+    <header class="himas-nav">
+        <a href="main-page.html" class="himas-brand">HIMAS</a>
 
-    <h1>HIMAS</h1>
+        <nav class="himas-nav-links" aria-label="Main Navigation">
+            <a href="main-page.html" class="himas-nav-text-link">Home</a>
+            <a href="Risk_profile.html" class="himas-nav-text-link">Risk Profile</a>
+            <a href="HeatData.html" class="himas-nav-text-link">Heat Index</a>
+        </nav>
+    </header>
 
-    <h2>Physical Activity Advice</h2>
+    <!-- Centered Glassmorphic Container -->
+    <main class="container transparent">
+        <h2>Physical Activity Advice</h2>
 
-    <p>
-        Personalized physical activity recommendations
-        based on your Risk Profile.
-    </p>
-
-    <div class="profile">
-
-        <h3>User Assessment Information</h3>
-
-        <p>Name: <span id="name"></span></p>
-
-        <p>Age: <span id="age"></span></p>
-
-        <p>Weight: <span id="weight"></span> kg</p>
-
-        <p>
-            Risk Factor:
-            <span id="riskFactor" class="risk-label"></span>
+        <p class="description">
+            Personalized physical activity recommendations based on your Risk Profile.
         </p>
 
-    </div>
-
-    <div class="advice">
-
-        <h3>Recommended Activities</h3>
-
-        <div id="recommendations">
-            Loading recommendations...
+        <div class="card profile">
+            <h3>User Assessment Information</h3>
+            <p><strong>Name:</strong> <span id="name">—</span></p>
+            <p><strong>Age:</strong> <span id="age">—</span></p>
+            <p><strong>Weight:</strong> <span id="weight">—</span> kg</p>
+            <p>
+                <strong>Risk Factor:</strong>
+                <span id="riskFactor" class="risk-label">—</span>
+            </p>
         </div>
 
-    </div>
+        <div class="card advice">
+            <h3>Recommended Activities</h3>
+            <div id="recommendations">
+                Loading recommendations...
+            </div>
+        </div>
 
-    <div class="warning">
+        <div class="alert warning" id="warningAlert">
+            <h3>Safety Reminder</h3>
+            <p id="safetyMessage"></p>
+        </div>
+    </main>
 
-        <h3>Safety Reminder</h3>
+    <script>
+        const nameElement = document.getElementById("name");
+        const ageElement = document.getElementById("age");
+        const weightElement = document.getElementById("weight");
+        const riskElement = document.getElementById("riskFactor");
+        const recommendationsElement = document.getElementById("recommendations");
+        const safetyElement = document.getElementById("safetyMessage");
 
-        <p id="safetyMessage"></p>
-
-    </div>
-
-    <button onclick="location.href='Risk_profile.html'">
-        Back to Risk Profile
-    </button>
-
-    <button onclick="location.href='main-page.html'">
-        HOME
-    </button>
-
-</div>
-
-<script>
-
-// Retrieve Risk Profile information
-const savedData = sessionStorage.getItem("himas_assessment");
-
-const nameElement = document.getElementById("name");
-
-const ageElement = document.getElementById("age");
-
-const weightElement = document.getElementById("weight");
-
-const riskElement = document.getElementById("riskFactor");
-
-const recommendationsElement =
-    document.getElementById("recommendations");
-
-const safetyElement =
-    document.getElementById("safetyMessage");
-
-// Check if information exists
-if (!savedData) {
-
-    recommendationsElement.textContent =
-        "No Risk Profile information found. Please complete your assessment first.";
-
-    safetyElement.textContent =
-        "Complete your Risk Profile before viewing activity recommendations.";
-
-} else {
-
-    try {
-
-        const user = JSON.parse(savedData);
-
-        if (
-            !user ||
-            !user.name ||
-            !user.age ||
-            !user.weight ||
-            !user.riskFactor
-        ) {
-            throw new Error("Incomplete assessment information.");
+        function clearActivityDisplay(message, reminder) {
+            nameElement.textContent = "—";
+            ageElement.textContent = "—";
+            weightElement.textContent = "—";
+            riskElement.textContent = "—";
+            recommendationsElement.textContent = message;
+            safetyElement.textContent = reminder;
         }
 
-        // Display user information
-        nameElement.textContent = user.name;
+        function renderAdvice(user) {
+            nameElement.textContent = user.name;
+            ageElement.textContent = user.age;
+            weightElement.textContent = user.weight;
+            riskElement.textContent = user.riskFactor;
 
-        ageElement.textContent = user.age;
+            const risk = String(user.riskFactor).trim().toUpperCase();
+            let activities = "";
+            let safety = "";
 
-        weightElement.textContent = user.weight;
+            if (risk === "LOW") {
+                activities = `
+                    <ul>
+                        <li>Walking in a shaded area</li>
+                        <li>Light stretching</li>
+                        <li>Gentle indoor exercises</li>
+                        <li>Light recreational activities</li>
+                    </ul>
+                `;
+                safety = "Stay hydrated, take breaks, and avoid excessive heat.";
+            } else if (risk === "MODERATE") {
+                activities = `
+                    <ul>
+                        <li>Gentle indoor stretching</li>
+                        <li>Light yoga in a cool room</li>
+                        <li>Relaxed indoor mobility exercises</li>
+                    </ul>
+                `;
+                safety = "Avoid strenuous outdoor activities. Exercise only in a cool environment and take regular breaks.";
+            } else if (risk === "HIGH") {
+                activities = `
+                    <ul>
+                        <li>Gentle indoor stretching, only if comfortable</li>
+                        <li>Light mobility exercises in a cool environment, if safe</li>
+                    </ul>
+                `;
+                safety = "Avoid outdoor exercise and strenuous physical activities. If you feel unwell, stop and move to a cool place.";
+            } else if (risk === "CRITICAL") {
+                activities = `
+                    <p>
+                        No physical activities are recommended
+                        while critical heat risk conditions persist.
+                    </p>
+                `;
+                safety = "Prioritize cooling down and follow emergency heat-safety guidance. Seek immediate medical assistance if heat illness is suspected.";
+            } else {
+                activities = `
+                    <ul>
+                        <li>Short, low-intensity indoor movements in a ventilated or air-conditioned space</li>
+                        <li>Gentle stretching or light mobility during cooler hours (early morning or evening)</li>
+                    </ul>
+                `;
+                safety = `Given your reported risk factor (${user.riskFactor}), avoid peak midday heat, drink water regularly, and consult a healthcare professional if you feel dizzy or overheated.`;
+            }
 
-        riskElement.textContent = user.riskFactor;
-
-        const risk = String(user.riskFactor).trim().toUpperCase();
-
-        let activities = "";
-
-        let safety = "";
-
-        // LOW RISK
-        if (risk === "LOW") {
-
-            activities = `
-                <ul>
-                    <li>Walking in a shaded area</li>
-                    <li>Light stretching</li>
-                    <li>Gentle indoor exercises</li>
-                    <li>Light recreational activities</li>
-                </ul>
-            `;
-
-            safety =
-                "Stay hydrated, take breaks, and avoid excessive heat.";
-
+            recommendationsElement.innerHTML = activities;
+            safetyElement.textContent = safety;
         }
 
-        // MODERATE RISK
-        else if (risk === "MODERATE") {
+        async function loadRiskProfileFromBackend() {
+            try {
+                const response = await fetch("http://localhost:8080/api/profile", { cache: "no-store" });
+                if (!response.ok) {
+                    throw new Error("Failed to fetch profile");
+                }
 
-            activities = `
-                <ul>
-                    <li>Gentle indoor stretching</li>
-                    <li>Light yoga in a cool room</li>
-                    <li>Relaxed indoor mobility exercises</li>
-                </ul>
-            `;
+                const data = await response.json();
+                if (!data.active || !data.name || !data.age || !data.weight || !data.riskFactor) {
+                    clearActivityDisplay(
+                        "No active Risk Profile found. Please submit your assessment first.",
+                        "Complete your Risk Profile while the system is running to view activity recommendations."
+                    );
+                    return;
+                }
 
-            safety =
-                "Avoid strenuous outdoor activities. Exercise only in a cool environment and take regular breaks.";
-
+                renderAdvice(data);
+            } catch (error) {
+                console.error("Backend profile fetch error:", error);
+                clearActivityDisplay(
+                    "Risk Profile data was cleared because the system/backend is offline or restarted.",
+                    "Start the Java backend and submit your Risk Profile again to view recommendations."
+                );
+            }
         }
 
-        // HIGH RISK
-        else if (risk === "HIGH") {
-
-            activities = `
-                <ul>
-                    <li>Gentle indoor stretching, only if comfortable</li>
-                    <li>Light mobility exercises in a cool environment, if safe</li>
-                </ul>
-            `;
-
-            safety =
-                "Avoid outdoor exercise and strenuous physical activities. If you feel unwell, stop and move to a cool place.";
-
-        }
-
-        // CRITICAL RISK
-        else if (risk === "CRITICAL") {
-
-            activities = `
-                <p>
-                    No physical activities are recommended
-                    while critical heat risk conditions persist.
-                </p>
-            `;
-
-            safety =
-                "Prioritize cooling down and follow emergency heat-safety guidance. Seek immediate medical assistance if heat illness is suspected.";
-
-        }
-
-        // INVALID RISK
-        else {
-
-            activities = `
-                <p>
-                    No recommendations available.
-                    Your heat risk level must be assessed first.
-                </p>
-            `;
-
-            safety =
-                "Please verify your Risk Profile information.";
-
-        }
-
-        // Display recommendations
-        recommendationsElement.innerHTML = activities;
-
-        safetyElement.textContent = safety;
-
-    } catch (error) {
-
-        console.error("Activity Advice Error:", error);
-
-        recommendationsElement.textContent =
-            "Unable to read Risk Profile information. Please complete your assessment again.";
-
-        safetyElement.textContent =
-            "Please return to Risk Profile and save your information again.";
-
-    }
-
-}
-
-</script>
-
+        loadRiskProfileFromBackend();
+    </script>
 </body>
+
 </html>
