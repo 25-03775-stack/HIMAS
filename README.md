@@ -49,9 +49,9 @@ Extreme heat and high humidity can cause heat cramps, heat exhaustion, and heat 
 ## 8. Team Members and Roles
 | No. | SR-Code | Name | Role | GitHub Username |
 |---|---|---|---|---|
-| 1 | [SR-Code] | [Member 1] | Project Leader / Documentation and Testing Lead | [Username] |
-| 2 | [SR-Code] | [Member 2] | Lead Programmer | [Username] |
-| 3 | 25-03775 | Mardo, Jenny Rose L. | System and Design Lead | [Username] |
+| 1 | 25-03775 | Mardo, Jenny Rose L. | Project Leader / Documentation and Testing Lead | 25-03775-stack |
+| 2 | 25-06310 | Marasigan, Jairus Wilhelm D. | Lead Programmer | ynotwalnut-svg |
+| 3 | 23-01701 | Chavez, Christian Gerald R. | System and Design Lead | zeiciann |
 
 ## 9. OOP Concepts Demonstrated
 | Concept | Where it is used |
