@@ -100,5 +100,5 @@ Place screenshots in a `screenshots/` folder:
 - Heat alerts and notifications; mobile version
 
 ## 14. Project Contributors
-Group 9 – HIMAS Development Team: [Member 1], [Member 2], Mardo, Jenny Rose L.
+Group 9 – HIMAS Development Team: Chavez, Christian Gerald R.,  Marasigan, Jairus Wilhelm D. , Mardo, Jenny Rose L.
 Weather data provided by [Open-Meteo](https://open-meteo.com). Heat index risk categories based on PAGASA.
